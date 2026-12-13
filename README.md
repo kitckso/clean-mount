@@ -13,6 +13,7 @@ Make ignored files appear nonexistent to `ls`, `find`, `zip`, `tar`, `rsync`, ed
 
 </div>
 
+![clean-mount demo](docs/clean-mount-demo.gif)
 ---
 
 ## The Problem
