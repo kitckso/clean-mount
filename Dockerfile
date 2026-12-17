@@ -1,4 +1,4 @@
-FROM rust:1.97 AS builder
+FROM rust:1.100 AS builder
 
 WORKDIR /build
 
