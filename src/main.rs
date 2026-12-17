@@ -239,7 +239,7 @@ fn cmd_mount(
                 }
                 match session {
                     Ok(session) => {
-                        wait_for_unmount(session);
+                        wait_for_unmount(session, &mp);
                         if let Err(e) = registry.unregister(std::process::id()) {
                             tracing::warn!(error = %e, "failed to unregister daemon mount");
                         }
@@ -299,15 +299,37 @@ fn mount_blocking(source: &Path, opts: &CommonOpts, mountpoint: &Path) -> Result
     );
 
     let session = fuser::spawn_mount(fs, mountpoint, &config).context("FUSE mount failed")?;
-    wait_for_unmount(session);
+    wait_for_unmount(session, mountpoint);
     Ok(())
 }
 
-fn wait_for_unmount(session: BackgroundSession) {
-    while !SIGINT_RECEIVED.load(Ordering::Acquire) && !session.guard.is_finished() {
-        std::thread::sleep(Duration::from_millis(100));
+fn wait_for_unmount(session: BackgroundSession, mountpoint: &Path) {
+    // `join` blocks until the session ends, e.g. after an external unmount, and
+    // consumes the session, so it runs on a helper thread while this one watches
+    // for SIGINT and unmounts by path.
+    let (done_tx, done_rx) = std::sync::mpsc::channel();
+    std::thread::spawn(move || {
+        let _ = done_tx.send(session.join());
+    });
+
+    loop {
+        if SIGINT_RECEIVED.load(Ordering::Acquire) {
+            if let Err(e) = run_fusermount_u(mountpoint) {
+                tracing::warn!(error = %e, "failed to unmount filesystem");
+            }
+            let _ = done_rx.recv_timeout(Duration::from_secs(5));
+            break;
+        }
+        match done_rx.recv_timeout(Duration::from_millis(100)) {
+            Ok(Ok(())) => break,
+            Ok(Err(e)) => {
+                tracing::warn!(error = %e, "FUSE session ended with an error");
+                break;
+            }
+            Err(std::sync::mpsc::RecvTimeoutError::Timeout) => {}
+            Err(std::sync::mpsc::RecvTimeoutError::Disconnected) => break,
+        }
     }
-    drop(session);
     tracing::info!("filesystem unmounted");
 }
 
