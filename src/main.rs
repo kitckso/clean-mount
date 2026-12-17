@@ -422,7 +422,7 @@ fn cmd_open(source: &Path, opts: &CommonOpts) -> Result<()> {
 
     open_file_manager(&mount_path);
 
-    wait_for_unmount(session);
+    wait_for_unmount(session, &mount_path);
 
     Ok(())
 }
