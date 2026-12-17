@@ -11,7 +11,7 @@ jobs:
       image: ubuntu:20.04
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       - name: Install system dependencies
         run: |
@@ -41,7 +41,7 @@ jobs:
       contents: write
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       - name: Install system dependencies
         run: |
@@ -60,7 +60,7 @@ jobs:
         run: cargo build --release
 
       - name: Upload binary
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: target/release/clean-mount
           body: See [CHANGELOG.md](https://github.com/kitckso/clean-mount/blob/main/CHANGELOG.md) for details.
