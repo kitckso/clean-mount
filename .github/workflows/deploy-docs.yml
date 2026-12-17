@@ -1,6 +1,11 @@
 name: Deploy docs
 
 on:
+  push:
+    branches: ["main"]
+    paths:
+      - "docs/**"
+      - ".github/workflows/deploy-docs.yml"
   workflow_dispatch
 
 permissions:
@@ -23,10 +28,16 @@ jobs:
           mdbook-version: 'latest'
       - name: Build book
         run: mdbook build docs
+      - name: Assemble site
+        run: |
+          mkdir -p site/docs
+          cp docs/landing/index.html site/index.html
+          cp docs/clean-mount-demo.gif site/clean-mount-demo.gif
+          cp -r docs/book/. site/docs/
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v4
         with:
-          path: docs/book
+          path: site
 
   deploy:
     environment:

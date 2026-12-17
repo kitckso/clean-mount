@@ -5,7 +5,8 @@ edition = "2021"
 rust-version = "1.88"
 license = "MIT"
 repository = "https://github.com/kitckso/clean-mount"
-homepage = "https://github.com/kitckso/clean-mount"
+homepage = "https://kitckso.github.io/clean-mount/"
+documentation = "https://kitckso.github.io/clean-mount/docs/"
 description = "Read-only FUSE mirror that hides files matched by .gitignore rules"
 
 keywords = ["fuse", "gitignore", "filesystem", "filter"]

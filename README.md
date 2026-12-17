@@ -6,6 +6,7 @@
 
 [![CI](https://github.com/kitckso/clean-mount/actions/workflows/ci.yml/badge.svg)](https://github.com/kitckso/clean-mount/actions/workflows/ci.yml)
 [![Crates.io](https://img.shields.io/crates/v/clean-mount)](https://crates.io/crates/clean-mount)
+[![Docs](https://img.shields.io/badge/docs-clean--mount-3fb950.svg)](https://kitckso.github.io/clean-mount/docs/)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Rust](https://img.shields.io/badge/rust-1.88+-dea584.svg)](https://www.rust-lang.org)
 
