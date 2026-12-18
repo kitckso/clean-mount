@@ -420,7 +420,14 @@ impl Filesystem for GitignoreMirrorFs {
         reply.ok();
     }
 
-    fn open(&self, _req: &Request, ino: INodeNo, flags: OpenFlags, reply: ReplyOpen) {
+    fn open(
+        &self,
+        _req: &Request,
+        ino: INodeNo,
+        flags: OpenFlags,
+        _kill_suid_gid: bool,
+        reply: ReplyOpen,
+    ) {
         if let Err(e) = validate_open_flags(flags) {
             reply.error(e);
             return;

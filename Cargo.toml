@@ -16,7 +16,7 @@ categories = ["filesystem"]
 anyhow = "1"
 clap = { version = "4", features = ["derive"] }
 clap_complete = "4"
-fuser = "0.18"
+fuser = "0.20"
 ignore = "0.4"
 libc = "0.2"
 tempfile = "3"
