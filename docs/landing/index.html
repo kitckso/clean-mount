@@ -218,7 +218,7 @@
         <div class="card"><h3>📦 Copy a Node.js project</h3><p>Skip <code>node_modules</code>.<br><code>clean-mount cp ./app /tmp/app-src</code></p></div>
         <div class="card"><h3>🐍 Archive a Python project</h3><p>No <code>venv</code>, no <code>__pycache__</code>.<br><code>clean-mount tar ./proj out.tar.gz</code></p></div>
         <div class="card"><h3>🚀 Rsync only source</h3><p>Deploy without build artifacts.<br><code>clean-mount exec . -- rsync -avz . host:/app</code></p></div>
-        <div class="card"><h3>🤖 Clean tree for AI agents</h3><p>Only the code that matters.<br><code>clean-mount mount . /tmp/clean --hide-git --hide-gitignore</code></p></div>
+        <div class="card"><h3>🤖 Clean tree for AI agents</h3><p>Source code only — gitignored <code>.env</code> secrets stay hidden.<br><code>clean-mount mount . /tmp/clean --hide-git --hide-gitignore</code></p></div>
         <div class="card"><h3>🐳 Inspect a Docker build</h3><p>Preview <code>.dockerignore</code> before building.<br><code>clean-mount list . --ignore-file .dockerignore --tree --summary</code></p></div>
         <div class="card"><h3>🔍 Debug ignore rules</h3><p>See exactly what gets hidden.<br><code>clean-mount list . --tree --summary</code></p></div>
       </div>
