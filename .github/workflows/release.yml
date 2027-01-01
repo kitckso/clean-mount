@@ -109,8 +109,6 @@ jobs:
             container: ""
     steps:
       - uses: actions/checkout@v7
-        with:
-          ref: ${{ inputs.tag }}
       - name: Install system dependencies (Linux)
         if: runner.os == 'Linux'
         run: |
