@@ -618,11 +618,11 @@ impl Filesystem for GitignoreMirrorFs {
         let st = unsafe { st.assume_init() };
 
         reply.statfs(
-            st.f_blocks,
-            st.f_bfree,
-            st.f_bavail,
-            st.f_files,
-            st.f_ffree,
+            st.f_blocks as u64,
+            st.f_bfree as u64,
+            st.f_bavail as u64,
+            st.f_files as u64,
+            st.f_ffree as u64,
             st.f_bsize as u32,
             st.f_namemax as u32,
             st.f_frsize as u32,
