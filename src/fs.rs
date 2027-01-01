@@ -599,7 +599,7 @@ impl Filesystem for GitignoreMirrorFs {
             reply.error(last_err());
         }
     }
-
+    #[allow(clippy::unnecessary_cast)]    
     fn statfs(&self, _req: &Request, _ino: INodeNo, reply: ReplyStatfs) {
         let Ok(c_path) = CString::new(self.source.as_os_str().as_bytes()) else {
             reply.error(Errno::EINVAL);
