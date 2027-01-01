@@ -39,8 +39,7 @@ jobs:
     if: github.event_name == 'push'
     needs: publish
     runs-on: ${{ matrix.os }}
-    container:
-      image: ubuntu:20.04
+    container: ${{ matrix.container }}
     permissions:
       contents: write
     strategy:
@@ -49,12 +48,16 @@ jobs:
         include:
           - os: ubuntu-latest
             asset: clean-mount-linux-x86_64
+            container: ubuntu:20.04
           - os: ubuntu-24.04-arm
             asset: clean-mount-linux-aarch64
+            container: ubuntu:20.04
           - os: macos-latest
             asset: clean-mount-macos-aarch64
+            container: ""
           - os: macos-15-intel
             asset: clean-mount-macos-x86_64
+            container: ""
     steps:
       - uses: actions/checkout@v7
       - name: Install system dependencies (Linux)
@@ -85,8 +88,7 @@ jobs:
   rebuild-assets:
     if: github.event_name == 'workflow_dispatch'
     runs-on: ${{ matrix.os }}
-    container:
-      image: ubuntu:20.04
+    container: ${{ matrix.container }}
     permissions:
       contents: write
     strategy:
@@ -95,12 +97,16 @@ jobs:
         include:
           - os: ubuntu-latest
             asset: clean-mount-linux-x86_64
+            container: ubuntu:20.04
           - os: ubuntu-24.04-arm
             asset: clean-mount-linux-aarch64
+            container: ubuntu:20.04
           - os: macos-latest
             asset: clean-mount-macos-aarch64
+            container: ""
           - os: macos-15-intel
             asset: clean-mount-macos-x86_64
+            container: ""
     steps:
       - uses: actions/checkout@v7
         with:
@@ -125,6 +131,8 @@ jobs:
       - name: Rename binary
         run: cp target/release/clean-mount "${{ matrix.asset }}"
       - name: Upload binary to existing release
-        run: gh release upload "${{ inputs.tag }}" "${{ matrix.asset }}" --clobber
-        env:
-          GH_TOKEN: ${{ github.token }}
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ${{ inputs.tag }}
+          files: ${{ matrix.asset }}
+          overwrite_files: true
