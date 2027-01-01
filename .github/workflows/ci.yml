@@ -44,3 +44,34 @@ jobs:
 
       - name: Run tests
         run: cargo test
+
+  release-build:
+    name: Release build (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    container:
+      image: ubuntu:20.04
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm, macos-latest, macos-15-intel]
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install system dependencies (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          if command -v sudo >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends libfuse3-dev pkg-config
+          else
+            apt-get update
+            apt-get install -y --no-install-recommends libfuse3-dev pkg-config
+          fi
+      - name: Install system dependencies (macOS)
+        if: runner.os == 'macOS'
+        run: brew install macfuse pkgconf
+      - name: Setup Rust toolchain
+        uses: actions-rust-lang/setup-rust-toolchain@v2
+      - name: Build release binary
+        run: cargo build --release
+      - name: Smoke test binary
+        run: ./target/release/clean-mount --help
