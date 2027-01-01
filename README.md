@@ -324,6 +324,8 @@ See the [Docker section](#docker) for detailed usage.
 - **Linux:** `fuse3` runtime (`sudo apt install fuse3` or equivalent). No development headers needed to run.
 - **macOS:** [macFUSE](https://osxfuse.github.io/)
 
+> **Note:** macOS support is experimental. macOS binaries are built and smoke-tested in CI, but mounting has not yet been verified on a real Mac, and [macFUSE](https://osxfuse.github.io/) must be installed.
+
 ## Use Cases
 
 ### 📦 Copy a Node.js project without `node_modules`
